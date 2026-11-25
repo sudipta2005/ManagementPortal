@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Student Portal{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">S</div>
+
+                <div>
+                    <h2>Student Portal</h2>
+                    <small>Management System</small>
+                </div>
+            </div>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav class="navigation">
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                    <span class="nav-icon">⌂</span>
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('students') }}"
+                   class="nav-link {% if request.endpoint in ['students', 'edit_student'] %}active{% endif %}">
+                    <span class="nav-icon">♙</span>
+                    Students
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-footer-icon">S</div>
+
+                <div>
+                    <p>Student Portal</p>
+                    <small>Management System</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Area -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div class="header-left">
+                    <h3>{% block heading %}Dashboard{% endblock %}</h3>
+                    <p>Student Management System</p>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-avatar">A</div>
+
+                    <div class="profile-details">
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Page Content -->
+            <section class="page-content">
+                {% block content %}{% endblock %}
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

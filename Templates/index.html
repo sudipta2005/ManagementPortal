@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Student Portal{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h2>Overview</h2>
+        <p>Here's a quick look at the student records.</p>
+    </div>
+
+    <a href="{{ url_for('students') }}" class="button">
+        + Add Student
+    </a>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Total Students</span>
+            <div class="stat-icon blue">S</div>
+        </div>
+
+        <h2>{{ total_students }}</h2>
+        <p>Students registered</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Courses</span>
+            <div class="stat-icon green">C</div>
+        </div>
+
+        <h2>{{ total_courses }}</h2>
+        <p>Courses currently represented</p>
+    </div>
+
+</div>
+
+<div class="content-card">
+
+    <div class="card-header">
+        <div>
+            <h3>Recent Students</h3>
+            <p>Latest records added to the portal</p>
+        </div>
+
+        <a href="{{ url_for('students') }}" class="text-link">
+            All students →
+        </a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in recent_students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.course }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="empty-message">
+                        No student records found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
